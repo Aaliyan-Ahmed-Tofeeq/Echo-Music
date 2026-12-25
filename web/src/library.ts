@@ -1,4 +1,4 @@
-export type Track = { id: string; title: string; artist: string; album: string; tone: string; mood?: string; source: 'preview'|'local'; url?: string }
+export type Track = { id: string; title: string; artist: string; album: string; tone: string; mood?: string; source: 'preview'|'local'|'catalog'; url?: string; artworkUrl?: string }
 export const demoTracks: Track[] = [
  {id:'demo-1',title:'After the rain',artist:'Luna Vale · demo',album:'After the rain',tone:'rain',mood:'Relax',source:'preview'},
  {id:'demo-2',title:'Night drive',artist:'Neon Atlas · demo',album:'Midnight roads',tone:'night',mood:'Energize',source:'preview'},

@@ -1,6 +1,6 @@
-# Echo Music web UI proposal
+# Echo Music Web
 
-Independent, experimental browser companion for [issue #1245](https://github.com/EchoMusicApp/Echo-Music/issues/1245). Not an official release. This is a UI/architecture proposal, not a working port of the Android streaming engine.
+Community web contribution for [issue #1245](https://github.com/EchoMusicApp/Echo-Music/issues/1245). The browser UI and local player are implemented; maintainer approval and a browser-compatible, authorized remote playback provider are still required for parity with the native app.
 
 ## Local development
 
@@ -11,21 +11,29 @@ npm test
 npm run build
 npm run dev
 ```
+No API key is needed for local audio. Default view shows the user's actual local library, not fabricated music. Open `/?preview=1` to test the design with explicitly labeled fictional tracks. Audio is never supplied for those fixtures. This is intentionally separate from normal use.
 
-No API keys, accounts, external streaming services or backend calls are needed. Deploy the `web/` directory as a Vite project (build `npm run build`, output `dist`). The previous experimental YouTube Data API integration is completely removed.
+## Optional backend metadata integration
+
+`src/provider.ts` defines the proposed browser-facing `CatalogProvider` contract. To integrate a maintainer-approved HTTPS metadata provider, set the public build-time environment variable `VITE_CATALOG_BASE_URL` to its base URL and rebuild. See `.env.example`. Never put secrets in a VITE-prefixed variable. The provider must support CORS for the deployment origin and return JSON from `GET /home` and `GET /search?q=...` with this shape:
+
+```json
+{"tracks":[{"id":"track-id","title":"Track title","artist":"Artist","album":"Album","artworkUrl":"https://example.org/authorized-artwork.png","mood":"Relax"}]}
+```
+
+This is the **proposed interface**, not a claim that Echo exposes those endpoints today. A maintainer-approved playback adapter with authorized content access is still needed to play remote items; the current app only plays user-selected local files. It does not stream, extract, download, or proxy outside audio. No YouTube Data API v3 integration remains.
 
 ## Features
 
-- Responsive Echo-inspired interface: warm light theme, optional dark theme, horizontal mood/album carousel, search, library, capsule navigation, mini and expanded player.
-- Catalog fixtures with original CSS abstract artwork and fictional metadata, visibly labeled design preview. Fixtures do not pretend to stream.
-- Local audio selected by the user can be played, paused, sought, queued and repeated. No upload. File handles are session-only; favourites, history, playlists and appearance persist in local storage. To use local playlist tracks after reload, reselect the same files.
-- Playlist creation, adding selected tracks, favourites, recently opened, and queue views.
-- Lyrics tab displays an honest unavailable state rather than invented or copied lyrics.
+- Responsive Echo design inspired by the official Android app: mood chips, large artwork carousel, search, library, floating mini-player, full player and dark theme.
+- Shared UI components in `src/components.tsx`; provider boundary, library helpers and tests remain separate.
+- Local audio playback, seek, queue, history, favourites, playlists, and appearance; local file handles are session-only, so reselect the same files after reload to restore playback.
+- Empty/unavailable states accurately describe the absence of a provider; lyrics are never fabricated.
 
-## Proposed provider boundary
+## Deployment
 
-`src/provider.ts` defines a browser-facing `CatalogProvider` interface; home/search call it. `previewProvider` intentionally returns fixtures only. The contract is **not** an existing Echo backend or a commitment to a particular provider. A maintainer-approved authorized provider can implement metadata access and playback through a separate browser-safe adapter. Android's native playback and networking modules are not changed. Nothing extracts, proxies, downloads or plays third-party audio.
+Use `web/` as the Vercel root, Vite preset, build `npm run build`, output `dist`. Optional metadata environment variable only. Android project is untouched.
 
-## Design & source
+## Attribution and licensing
 
-Echo's own repository screenshots and DESIGN.md were used as the UI reference. The original CSS artwork in this prototype is fictional and does not embed the existing screenshot covers. GPL-3.0, see LICENSE. No third-party music, lyrics, keys or private information is included. See the upstream project for its native client.
+GPL-3.0; see LICENSE. The Echo application mark at `public/brand/echo.png` is reused unchanged from the upstream repository's `assets/Echo-new.png`, solely within this contribution. Native app screenshots and DESIGN.md are the design references. Review-only artwork is original CSS and fictional. No audio, lyrics, credentials or client data are bundled. The web contribution is not endorsed or released by Echo maintainers yet.
