@@ -38,9 +38,11 @@ Use `web/` as the Vercel root, Vite preset, build `npm run build`, output `dist`
 
 GPL-3.0; see LICENSE. The Echo application mark at `public/brand/echo.png` is reused unchanged from the upstream repository's `assets/Echo-new.png`, solely within this contribution. Native app screenshots and DESIGN.md are the design references. Review-only artwork is original CSS and fictional. No audio, lyrics, credentials or client data are bundled. The web contribution is not endorsed or released by Echo maintainers yet.
 
-## Prism glass rendering
+## Liquid glass rendering
 
-`src/PrismGlass.tsx` and `src/glassMath.ts` implement a bounded, edge-dependent displacement map from a rounded rectangle signed-distance field. Compatible browsers apply the SVG displacement to the actual backdrop, then a small blur and saturation adjustment; CSS highlights define the rim. The mini player and mobile nav use independent surfaces, and the active nav pill moves continuously between tabs. The map is cached until the surface size changes; it is not animated or regenerated per frame. Browsers without SVG backdrop-filter support use CSS blur and translucent tint. Settings → Liquid glass can disable the effect, and reduced-motion preferences disable the moving capsule transition. This is a browser adaptation, not Apple's native rendering API.
+Open `/liquid-glass.html` for a self-contained WebGL material study: the shader draws an animated graphic backdrop, rounded slab, sharp edge-dependent refraction, subtle RGB dispersion, pointer-reactive specular reflections and a contact shadow. It is an optical approximation, not ray tracing.
+
+In the app, `src/opticalGlass.ts` uses WebGL to generate the curved bevel displacement field and pointer-reactive highlights. `PrismGlass.tsx` applies the field to the actual live HTML backdrop through the SVG browser compositor; WebGL cannot directly sample arbitrary DOM pixels. There is no blur on the supported optical path. Labels remain above the effect. The GPU field updates only when the control resizes; highlights update on pointer events. Low-power or unsupported browsers use a CPU displacement field or translucent blur fallback. Settings can disable the effect; reduced-motion preferences disable pointer highlights and navigation animations. The RGB channel split and simulated slab depth are demonstrated in the standalone shader, not claimed for all HTML controls.
 
 ## Icons
 

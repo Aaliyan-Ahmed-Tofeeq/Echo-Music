@@ -23,7 +23,8 @@
     "Launch intro: opening the app from its icon plays a short Echo logo intro with sound that fades into the app; tap or press back to skip it, and turn it off under Settings → Appearance → Launch intro. Its sound stays off while music plays or the phone is on silent",
     "Web companion contribution (proposal #1245): isolated Echo-themed UI, local playback, reusable components and optional proposed catalogue contract; not an Android release feature.",
     "Web companion contribution: reusable edge-refraction glass navigation and mini player, browser fallback, optional appearance toggle (proposal #1245 only).",
-    "Web companion contribution (proposal #1245 only): consistent inline Phosphor SVG icons, corrected settings gear and selected/transport states; no Android release change."
+    "Web companion contribution (proposal #1245 only): consistent inline Phosphor SVG icons, corrected settings gear and selected/transport states; no Android release change.",
+    "Web companion contribution (proposal #1245 only): clear optical slab glass, shader-generated bevel map, pointer highlights and standalone WebGL material study."
   ],
   "bug_fixes": [
     "Mix: a song that still sings is left only between two of its parts, never inside a verse or a chorus, and never with a one-bar cut; with the special effects on, rap and other sung songs can end on a stunt too (echo out, backspin, rewind, tape stop, vocal hand-off)",
