@@ -488,3 +488,5 @@ Web icons: use typed inline Phosphor v2.1.1 paths from `web/src/iconPaths.ts`; p
 Web optical glass: `web/src/opticalGlass.ts` generates a bevel displacement field and lighting via WebGL; `PrismGlass.tsx` samples actual HTML backdrop via the SVG compositor without blur on the supported path. `public/liquid-glass.html` is the standalone fully shader-rendered optical demonstration. Keep controls accessible and preserve CPU/browser fallbacks.
 
 Web optical glass now renders three GPU displacement maps using the demo equations, which the SVG backdrop compositor samples separately for red, green and blue. This yields true edge-only dispersion on actual page content, not a color border. Preserve the transparent center, pointer easing, keyboard access, and single-map CPU fallback.
+
+Web ray field: the optical maps now trace bounded rays through an original rounded 3D extrusion, with Snell refraction at the entry/exit and one internal bounce. The browser composites real DOM color channels; it is not full scene ray tracing. Keep map generation resize-only and preserve fallback.

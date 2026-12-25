@@ -153,3 +153,5 @@ Web iconography uses Phosphor regular paths for navigation and utility controls,
 Web optical glass now favors crisp, clear central surfaces, curved edge refraction, and pointer-reactive specular rims over frosting. The standalone WebGL material study includes animated geometry, subtle edge dispersion, and simulated contact depth; HTML controls use the native backdrop compositor with a shader-generated map.
 
 The web mini-player, navigation slab, moving active selection capsule, and player tabs use the material study's refraction and channel dispersion equations, clear center, Fresnel/specular lighting, and soft depth shadow. The shader maps drive live DOM optics via the compositor; matching proportions may vary by viewport.
+
+Web optical material refinement: stronger thick-edge optical bending and dispersion come from the rounded slab's traced interfaces, not merely a larger 2D offset. This is independently implemented with a bounded backdrop proxy and is not a copy of the proprietary reference renderer.

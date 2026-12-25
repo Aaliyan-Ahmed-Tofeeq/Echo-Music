@@ -24,7 +24,7 @@ export function PrismGlass({enabled=true,shape='capsule',strength=16}:{enabled?:
      const key=w+'x'+h
      if(key===last)return
      last=key;setSize({w,h})
-     const radius=Math.max(2,Math.min(w,h)/2-.55),r=shape==='capsule'?radius:Math.min(24,radius),edge=Math.min(20,Math.max(7,h*.27),strength*.75)
+     const radius=Math.max(2,Math.min(w,h)/2-.55),r=shape==='capsule'?radius:Math.min(24,radius),edge=Math.min(23,Math.max(8,h*.35),strength*.91)
      if(optic){const maps=optic.resize(w,h,r,edge);setRgbMaps(maps);setMap(maps.green);return}
      setRgbMaps(null)
      if(!supported)return
