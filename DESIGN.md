@@ -144,4 +144,4 @@ When enabled via **Settings → Appearance → Theme** (`Nothing` OLED Dark or `
 
 ## Experimental browser companion (proposal #1245)
 
-The web prototype uses the existing red seed (#ED5564), near-black surfaces, typography-led navigation, translucent fixed player and mobile navigation, with accessible focus states and reduced-motion support. YouTube playback is a separate visible modal with the official player intact; it closes on leaving the search view or hiding the tab. This is a proposed browser adaptation, not a redesign of the Android UI.
+Adapt the repository's existing app screenshots and design language: warm blush light surfaces, #ED5564 color seed, large rounded artwork carousel, mood chips, capsule library/search navigation, floating mini and expanded player, with dark theme and keyboard accessibility. Original abstract CSS artwork and fictional tracks are explicitly labeled previews; local-file playback is functional. Lyrics show an unavailable state without an authorized provider. This is a proposed browser adaptation, not an Android redesign.

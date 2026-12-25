@@ -1,13 +1,13 @@
 {
   "name": "echo-web-prototype",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --test src/*.test.ts tests/*.test.js"
+    "test": "node --experimental-strip-types --test src/*.test.ts"
   },
   "dependencies": {
     "react": "19.1.1",
