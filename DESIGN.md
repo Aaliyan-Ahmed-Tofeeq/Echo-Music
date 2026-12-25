@@ -145,3 +145,5 @@ When enabled via **Settings → Appearance → Theme** (`Nothing` OLED Dark or `
 ## Browser companion (proposal #1245)
 
 Adapt the repository's existing design guidance and app screenshots: official Echo mark, warm blush light surfaces, #ED5564 color seed, rounded artwork carousel, mood chips, capsule library/search navigation, floating mini and full player, dark theme, and accessible focus. `web/src/components.tsx` contains reusable brand, navigation, track-row, artwork and icon components. Default view uses real local or authorized catalogue metadata; opt-in review fixtures are explicitly labeled, with no fabricated audio. No personal or agency signature in the user interface.
+
+Web floating mini-player, mobile navigation, and player tabs now use a signed-distance-driven edge refraction filter with a translucent fallback and subtle rim highlights; the active navigation capsule translates between tabs. Settings can disable the effect on lower-power hardware. No native Android rendering changes.

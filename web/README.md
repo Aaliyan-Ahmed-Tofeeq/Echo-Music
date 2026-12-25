@@ -37,3 +37,7 @@ Use `web/` as the Vercel root, Vite preset, build `npm run build`, output `dist`
 ## Attribution and licensing
 
 GPL-3.0; see LICENSE. The Echo application mark at `public/brand/echo.png` is reused unchanged from the upstream repository's `assets/Echo-new.png`, solely within this contribution. Native app screenshots and DESIGN.md are the design references. Review-only artwork is original CSS and fictional. No audio, lyrics, credentials or client data are bundled. The web contribution is not endorsed or released by Echo maintainers yet.
+
+## Prism glass rendering
+
+`src/PrismGlass.tsx` and `src/glassMath.ts` implement a bounded, edge-dependent displacement map from a rounded rectangle signed-distance field. Compatible browsers apply the SVG displacement to the actual backdrop, then a small blur and saturation adjustment; CSS highlights define the rim. The mini player and mobile nav use independent surfaces, and the active nav pill moves continuously between tabs. The map is cached until the surface size changes; it is not animated or regenerated per frame. Browsers without SVG backdrop-filter support use CSS blur and translucent tint. Settings → Liquid glass can disable the effect, and reduced-motion preferences disable the moving capsule transition. This is a browser adaptation, not Apple's native rendering API.
