@@ -41,3 +41,7 @@ GPL-3.0; see LICENSE. The Echo application mark at `public/brand/echo.png` is re
 ## Prism glass rendering
 
 `src/PrismGlass.tsx` and `src/glassMath.ts` implement a bounded, edge-dependent displacement map from a rounded rectangle signed-distance field. Compatible browsers apply the SVG displacement to the actual backdrop, then a small blur and saturation adjustment; CSS highlights define the rim. The mini player and mobile nav use independent surfaces, and the active nav pill moves continuously between tabs. The map is cached until the surface size changes; it is not animated or regenerated per frame. Browsers without SVG backdrop-filter support use CSS blur and translucent tint. Settings → Liquid glass can disable the effect, and reduced-motion preferences disable the moving capsule transition. This is a browser adaptation, not Apple's native rendering API.
+
+## Icons
+
+All interface icons use locally vendored, inline SVG paths from [Phosphor Icons](https://github.com/phosphor-icons/core) v2.1.1 (regular and fill weights). The reusable typed `Icon` component renders the paths in `src/iconPaths.ts` without an icon library, font, CDN, or network request. The original MIT notice is preserved in `PHOSPHOR-LICENSE.txt`. Play/pause, skip buttons and selected navigation/favourites use the appropriate filled variants.
