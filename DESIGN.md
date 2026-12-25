@@ -151,3 +151,5 @@ Web floating mini-player, mobile navigation, and player tabs now use a signed-di
 Web iconography uses Phosphor regular paths for navigation and utility controls, fill paths for transport and selected tabs/favourites, and a proper six-tooth settings gear. Keep icons centered with theme-aware currentColor and visible keyboard focus.
 
 Web optical glass now favors crisp, clear central surfaces, curved edge refraction, and pointer-reactive specular rims over frosting. The standalone WebGL material study includes animated geometry, subtle edge dispersion, and simulated contact depth; HTML controls use the native backdrop compositor with a shader-generated map.
+
+The web mini-player, navigation slab, moving active selection capsule, and player tabs use the material study's refraction and channel dispersion equations, clear center, Fresnel/specular lighting, and soft depth shadow. The shader maps drive live DOM optics via the compositor; matching proportions may vary by viewport.
