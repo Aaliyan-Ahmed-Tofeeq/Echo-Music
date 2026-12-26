@@ -69,3 +69,51 @@ svg[data-icon]{display:block;flex-shrink:0;pointer-events:none}.header-actions .
 .glass-enabled .mobile-nav .glass-selection .prism-layer{border-radius:inherit}
 .glass-enabled .mini-track>span{background:color-mix(in srgb,var(--surface) 34%,transparent);border-radius:12px;padding:4px 6px;text-shadow:0 0 3px var(--surface),0 0 7px var(--surface)}
 .glass-enabled .mini-track>span small{opacity:1}
+
+/* Optical controls: shared ray maps keep small slabs affordable, with native
+   buttons and slider inputs retained for touch, keyboard and accessibility. */
+.app,.app button,.app a,.app input,.app select{-webkit-tap-highlight-color:transparent}
+.app button,.app nav,.app .liquid-track{-webkit-user-select:none;user-select:none}
+.app button:focus:not(:focus-visible),.app input[type=range]:focus:not(:focus-visible){outline:none}
+.glass-enabled .liquid-button{position:relative;isolation:isolate;overflow:visible;--glint-x:35%;--glint-y:15%;background:color-mix(in srgb,var(--surface) 16%,transparent);border-color:transparent;box-shadow:0 2px 0 -1px #301b2524,0 3px 7px #301b251c}
+.glass-enabled .liquid-button > .prism-layer{z-index:-1}
+.glass-enabled .liquid-button::after{content:"";pointer-events:none;position:absolute;inset:1px;border-radius:inherit;border:1px solid transparent;background:radial-gradient(ellipse at var(--glint-x) var(--glint-y),#fff7,transparent 54%);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;padding:2px;opacity:0;transition:opacity .2s}
+.glass-enabled .liquid-button:hover::after,.glass-enabled .liquid-button:active::after{opacity:1}
+.glass-enabled .liquid-button:is(.active-pill,.selected,.chosen,[aria-pressed=true]){background:color-mix(in srgb,var(--active) 32%,transparent)}
+.glass-enabled .liquid-button:is(.big-play,.play-circle,.fab){background:color-mix(in srgb,var(--ink) 78%,transparent);color:var(--surface);box-shadow:0 3px 0 -1px #20121f48,0 7px 18px #231b2430}
+.glass-enabled .player-sheet .big-play{background:#ffffffb8;color:#312831}
+.glass-enabled .player-sheet .skip-button{background:#ffffff16;color:#fff}
+.glass-enabled .player-sheet .liquid-button:not(.big-play){color:var(--text)}
+.glass-enabled .mini-controls .liquid-button,.glass-enabled .desktop-queue.liquid-button{background:color-mix(in srgb,var(--surface) 26%,transparent)}
+.glass-enabled .mini-controls .play-circle{background:color-mix(in srgb,var(--ink) 78%,transparent)}
+.glass-enabled .song-row .liquid-button{box-shadow:0 1px 4px #301b2516}
+.prism-compact .compact-rim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.prism-compact:has(.compact-rim)::before,.prism-compact:has(.compact-rim)::after{display:none}
+.liquid-range{position:relative;flex:1;min-width:0;height:34px;display:flex;align-items:center;--thumb:22px}
+.liquid-track{position:absolute;left:calc(var(--thumb)/2);right:calc(var(--thumb)/2);height:5px;border-radius:12px;background:color-mix(in srgb,var(--muted) 27%,transparent);pointer-events:none}
+.liquid-fill{height:100%;width:calc(var(--progress)*100%);border-radius:inherit;background:var(--accent);transition:width .2s cubic-bezier(.2,.8,.2,1)}
+.player-sheet .liquid-fill{background:#f9e5e5}.player-sheet .liquid-track{background:#ffffff35}
+.liquid-thumb{position:absolute;left:calc(var(--progress)*100%);top:50%;width:var(--thumb);height:var(--thumb);transform:translate(-50%,-50%);border-radius:50%;background:color-mix(in srgb,var(--surface) 80%,transparent);box-shadow:0 2px 6px #20152245,inset 0 1px 1px #fffd;transition:left .2s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.18,1.65,.28,1),border-radius .3s;isolation:isolate}
+.liquid-thumb .prism-layer{z-index:0}
+.glass-enabled .liquid-thumb{background:color-mix(in srgb,var(--surface) 35%,transparent)}
+.player-sheet .liquid-thumb{background:#fffd}
+.liquid-range.dragging .liquid-thumb{transform:translate(-50%,-50%) scale(1.36,.82);border-radius:44%;transition:left 0s,transform .16s cubic-bezier(.2,.8,.2,1),border-radius .16s}
+.liquid-range.dragging .liquid-fill{transition:none;height:7px;margin-top:-1px}
+.liquid-range input[type=range]{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer;touch-action:pan-y}
+.liquid-range:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px;border-radius:14px}
+.range-disabled{opacity:.5}.range-disabled input{cursor:default}
+.glass-enabled .switch-knob::before{box-shadow:0 2px 4px #0003,inset 0 1px 1px #ffffffdd,inset 0 -1px 2px #a1b3ce77;transition:transform .38s cubic-bezier(.18,1.35,.33,1),border-radius .25s}
+.glass-enabled .glass-toggle:active .switch-knob::before{border-radius:42%;transform:scaleX(1.22)}
+.glass-enabled .glass-toggle:active .switch-knob.on::before{transform:translateX(18px) scaleX(1.22)}
+@media(prefers-reduced-motion:reduce){.liquid-range.dragging .liquid-thumb{transform:translate(-50%,-50%)}}
+/* Segment indicators slide continuously rather than flashing selected fills. */
+.liquid-segment{position:relative;isolation:isolate}
+.liquid-segment > button{flex:1;position:relative;z-index:2}
+.liquid-segment > .liquid-selection{position:absolute;z-index:1;pointer-events:none;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/2);border-radius:22px;background:color-mix(in srgb,var(--active) 30%,transparent);transform:translateX(calc(var(--choice)*100%));transition:transform .42s cubic-bezier(.2,1.1,.32,1);box-shadow:0 2px 5px #291a2022}
+.liquid-segment > button:is(.selected,.chosen){background:transparent!important}
+.glass-enabled .liquid-segment > .liquid-button{box-shadow:none;background:transparent!important}
+.liquid-segment > .liquid-button > .prism-layer{visibility:hidden}
+.glass-disabled .liquid-selection{background:var(--active)}
+.player-tabs.liquid-segment{width:fit-content;min-width:188px}
+.player-tabs.liquid-segment > button{justify-content:center;white-space:nowrap;min-width:0}
+.player-tabs .liquid-selection{background:#ffffff22}

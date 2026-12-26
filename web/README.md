@@ -47,3 +47,6 @@ In the app, `src/opticalGlass.ts` traces rays through an original rounded three-
 ## Icons
 
 All interface icons use locally vendored, inline SVG paths from [Phosphor Icons](https://github.com/phosphor-icons/core) v2.1.1 (regular and fill weights). The reusable typed `Icon` component renders the paths in `src/iconPaths.ts` without an icon library, font, CDN, or network request. The original MIT notice is preserved in `PHOSPHOR-LICENSE.txt`. Play/pause, skip buttons and selected navigation/favourites use the appropriate filled variants.
+
+### Optical controls (0.10)
+Compact buttons, player transport, mood/filter chips, library actions, panel controls and seek/volume thumbs reuse the same RGB ray-map generator with one shared GPU context and a bounded 64-entry size cache. Artwork surfaces remain unfiltered; tab and appearance indicators slide between selections. Pointer highlights, native touch/keyboard range inputs, a stretching thumb, and spring-like transitions respect reduced motion. Glass can still be disabled in Settings. Browser tap highlighting is suppressed without removing keyboard focus indications. Large optical surfaces recreate GPU resources after WebGL context restoration; compact maps are cached, with fallback paths when WebGL is unavailable.

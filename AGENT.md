@@ -490,3 +490,5 @@ Web optical glass: `web/src/opticalGlass.ts` generates a bevel displacement fiel
 Web optical glass now renders three GPU displacement maps using the demo equations, which the SVG backdrop compositor samples separately for red, green and blue. This yields true edge-only dispersion on actual page content, not a color border. Preserve the transparent center, pointer easing, keyboard access, and single-map CPU fallback.
 
 Web ray field: the optical maps now trace bounded rays through an original rounded 3D extrusion, with Snell refraction at the entry/exit and one internal bounce. The browser composites real DOM color channels; it is not full scene ray tracing. Keep map generation resize-only and preserve fallback.
+
+Web controls share one compact optical renderer and bounded map cache; keep native buttons and range inputs, preserve keyboard focus and reduced motion. Recreate large WebGL resources on restoration.

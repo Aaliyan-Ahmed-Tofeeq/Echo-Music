@@ -155,3 +155,5 @@ Web optical glass now favors crisp, clear central surfaces, curved edge refracti
 The web mini-player, navigation slab, moving active selection capsule, and player tabs use the material study's refraction and channel dispersion equations, clear center, Fresnel/specular lighting, and soft depth shadow. The shader maps drive live DOM optics via the compositor; matching proportions may vary by viewport.
 
 Web optical material refinement: stronger thick-edge optical bending and dispersion come from the rounded slab's traced interfaces, not merely a larger 2D offset. This is independently implemented with a bounded backdrop proxy and is not a copy of the proprietary reference renderer.
+
+Browser controls extend the same clear optical material to buttons, player transport, filters, library actions and slider thumbs. Active segment transitions and thumb stretch are restrained; artwork stays clear, browser tap highlight is disabled, and keyboard focus remains visible.
