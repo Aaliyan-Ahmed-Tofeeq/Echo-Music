@@ -157,3 +157,5 @@ The web mini-player, navigation slab, moving active selection capsule, and playe
 Web optical material refinement: stronger thick-edge optical bending and dispersion come from the rounded slab's traced interfaces, not merely a larger 2D offset. This is independently implemented with a bounded backdrop proxy and is not a copy of the proprietary reference renderer.
 
 Browser controls extend the same clear optical material to buttons, player transport, filters, library actions and slider thumbs. Active segment transitions and thumb stretch are restrained; artwork stays clear, browser tap highlight is disabled, and keyboard focus remains visible.
+
+Browser immersive playback uses a cover-led landscape composition, large track typography, optical transport controls and a full-screen lyric reader with active-line emphasis and mobile reflow. Local lyrics are user-supplied. The review sample is clearly fictional and silent.

@@ -492,3 +492,5 @@ Web optical glass now renders three GPU displacement maps using the demo equatio
 Web ray field: the optical maps now trace bounded rays through an original rounded 3D extrusion, with Snell refraction at the entry/exit and one internal bounce. The browser composites real DOM color channels; it is not full scene ray tracing. Keep map generation resize-only and preserve fallback.
 
 Web controls share one compact optical renderer and bounded map cache; keep native buttons and range inputs, preserve keyboard focus and reduced motion. Recreate large WebGL resources on restoration.
+
+Web full player: `FullPlayer.tsx` is a responsive viewport-wide player with optional browser fullscreen, local LRC/text import, timestamp synchronization and a silent original-text design review. `lyrics.ts` and tests keep lyric parsing isolated. Never fetch or fabricate real song lyrics.
